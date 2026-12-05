@@ -1,0 +1,12 @@
+{
+  "GitHub": "https://github.com/{}",
+  "Reddit": "https://www.reddit.com/user/{}",
+  "Medium": "https://medium.com/@{}",
+  "Behance": "https://www.behance.net/{}",
+  "Dev.to": "https://dev.to/{}",
+  "GitLab": "https://gitlab.com/{}",
+  "Pinterest": "https://www.pinterest.com/{}",
+  "Dribbble": "https://dribbble.com/{}",
+  "Keybase": "https://keybase.io/{}",
+  "HackerNews": "https://news.ycombinator.com/user?id={}"
+}
