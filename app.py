@@ -1,4 +1,5 @@
 import json, subprocess, sys
+from pathlib import Path
 from flask import Flask, request, render_template_string
 
 app = Flask(__name__)
@@ -72,8 +73,21 @@ def index():
     if not value:
         return render_template_string(PAGE, error="Please enter a value first")
     script, outfile, label = SCRIPTS.get(kind, SCRIPTS["username"])
-    proc = subprocess.run([sys.executable, script, value],
-                          capture_output=True, text=True, timeout=180)
+
+    output_path = Path(outfile)
+
+    # Remove old results before starting a new scan
+    if output_path.exists():
+        output_path.unlink()
+
+    proc = subprocess.run(
+        [sys.executable, script, value],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=180
+    )
     try:
         with open(outfile, encoding="utf-8") as f:
             data = json.load(f)
